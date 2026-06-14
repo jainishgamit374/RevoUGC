@@ -1,0 +1,103 @@
+# CodeRabbit Configuration
+# https://docs.coderabbit.ai/guides/configure-coderabbit
+
+version: "2"
+
+# General settings
+language: "en-US"
+
+# Enable/disable tone instructions
+tone_instructions: "Be concise, actionable, and developer-friendly. Focus on practical improvements."
+
+# Early access features
+early_access: false
+
+# Reviews configuration
+reviews:
+  # Automatically review all pull requests
+  request_changes_workflow: false
+
+  # High-level summary of changes
+  high_level_summary: true
+
+  # Include poem in the summary (fun feature)
+  poem: false
+
+  # Review profile: 'chill' | 'assertive'
+  profile: "assertive"
+
+  # Collapse walkthrough description
+  collapse_walkthrough: false
+
+  # Auto-review settings
+  auto_review:
+    enabled: true
+    # Draft PRs will not be reviewed
+    drafts: false
+    # Auto review on push to these base branches
+    base_branches:
+      - "main"
+      - "master"
+      - "develop"
+
+  # Path-specific review instructions
+  path_instructions:
+    - path: "src/components/**"
+      instructions: |
+        Review React/TSX components for:
+        - Proper TypeScript types and interfaces
+        - Component re-render optimization (useMemo, useCallback)
+        - Accessibility (aria attributes, semantic HTML)
+        - Proper prop destructuring and defaults
+        - Tailwind CSS class consistency
+
+    - path: "src/pages/**"
+      instructions: |
+        Review page components for:
+        - SEO meta tags and Open Graph tags
+        - Correct routing and lazy loading
+        - Proper layout and responsive design
+        - Authentication/authorization guards
+
+    - path: "src/hooks/**"
+      instructions: |
+        Review custom hooks for:
+        - Proper dependency arrays in useEffect/useCallback/useMemo
+        - Cleanup functions for side effects
+        - Clear naming conventions (use* prefix)
+        - Return type consistency
+
+    - path: "src/lib/**"
+      instructions: |
+        Review utility/library files for:
+        - Pure functions and no side effects
+        - Proper error handling
+        - TypeScript strict typing
+
+    - path: "src/integrations/supabase/**"
+      instructions: |
+        Review Supabase integration for:
+        - Secure RLS (Row Level Security) usage
+        - Proper error handling on async operations
+        - No sensitive data exposed client-side
+        - Correct typing from generated types
+
+    - path: "**/*.test.*"
+      instructions: |
+        Review test files for:
+        - Clear test descriptions
+        - Proper mocking of dependencies
+        - Edge case coverage
+        - No skipped tests without justification
+
+# Chat configuration
+chat:
+  # Enable auto-reply to CodeRabbit bot mentions
+  auto_reply: true
+
+# Code generation settings
+code_generation:
+  # Enable docstrings on functions/classes
+  docstrings:
+    enabled: true
+    language: "jsdoc"

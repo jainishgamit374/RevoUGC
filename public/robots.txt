@@ -1,0 +1,61 @@
+# ═══════════════════════════════════════════════════════════════
+# robots.txt for RevouGC — UGC Marketing Platform
+# ═══════════════════════════════════════════════════════════════
+
+# Allow all search engines full access to public pages
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /api/
+Disallow: /feedback
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /api/
+Disallow: /feedback
+
+# Social media crawlers (for rich link previews)
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+# AI search crawlers (AEO — Answer Engine Optimization)
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Anthropic-AI
+Allow: /
+
+# Catch-all: default for any other crawler
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /api/
+Disallow: /feedback
+
+# Sitemap location
+Sitemap: https://www.revougc.com/sitemap.xml
